@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head><base target="_top"><meta charset="utf-8">
+<style>
+:root{--g:#123d2b;--gold:#b08d3f;--bg:#f6f8f6;--line:#d8e0da}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17211b;font:15px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--g);margin:18px 0 8px}
+header{background:var(--g);color:#fff;padding:12px 20px;border-bottom:3px solid var(--gold);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 20px;background:#fff;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:#fff}
+button{cursor:pointer}nav button[aria-current]{background:var(--g);color:#fff}
+main{padding:0 20px 30px;max-width:1200px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);margin-top:16px}
+.cards div{background:#fff;padding:12px}.cards b{display:block;font-size:24px;color:var(--g)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.PAID{background:#cdecd3}.UNPAID{background:#ffd8a8}.NOT{background:#e4e6e8}.PARTIALLY{background:#fff1a8}.ADVANCE{background:#cfe3f7}
+.bar{display:grid;grid-template-columns:110px 1fr 110px;gap:8px;margin:3px 0}.bar i{background:var(--g);height:14px;align-self:center}
+.degrees{border-left:4px solid var(--gold);padding-left:14px}
+@media print{header,nav,.tools{display:none}}
+</style></head><body>
+<header><strong>AMO Philippines</strong><span id="who"></span><span class="tools"><select id="year" aria-label="Reporting year"></select> <button id="refresh">Refresh Data</button></span></header>
+<nav></nav><main id="view">Loading records…</main>
+<script>
+const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DEG=['First','Second','Third'];
+const PAGES=['Dashboard','Member Directory','Degree Progression','Monthly Dues','Payment Records','Collection Reports','System Information'];
+let D,page=PAGES[0],year,q='',deg='',stat='';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>Number(String(v||'').replace(/[^\d.-]/g,''))||0;
+const peso=n=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2});
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const table=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')||`<tr><td colspan="${h.length}">No records found.</td></tr>`}</table></div>`;
+const tr=c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+const tag=s=>`<td class="${s.split(' ')[0]}">${s}</td>`;
+const bars=items=>{const max=Math.max(1,...items.map(x=>x[1]));return items.map(([l,v,t])=>`<div class="bar"><span>${esc(l)}</span><span><i style="display:block;width:${v/max*100}%"></i></span><span>${t??v}</span></div>`).join('')};
+const degreeOf=m=>{for(let i=2;i>=0;i--)if(m[DEG[i]+' Degree Date']||m[DEG[i]+' Degree Location'])return i+1;return 0};
+const degName=n=>n?DEG[n-1]+' Degree':'No record';
+// Current status: this month for the current year, December for past years, January for future ones
+const status=m=>m.months[year]?m.months[year][year<D.thisYear?11:year>D.thisYear?0:D.month][1]:'NOT APPLICABLE';
+const active=m=>m['Membership Status'].toLowerCase()==='active';
+const pays=()=>D.members.flatMap(m=>m.payments);
+const group=(list,key)=>list.reduce((o,p)=>(o[key(p)]=(o[key(p)]||0)+num(p.Amount),o),{});
+const money=o=>bars(Object.entries(o).sort().map(([k,v])=>[k||'Not recorded',v,peso(v)]));
+const covered=i=>sum(D.members.map(m=>m.months[year]?.[i][0]||0));
+const filtered=()=>D.members.filter(m=>m['Full Name'].toLowerCase().includes(q)&&(deg===''||degreeOf(m)==deg)&&(!stat||status(m)===stat)).sort((a,b)=>a['Full Name'].localeCompare(b['Full Name']));
+const link=m=>`<button data-id="${esc(m['Member ID'])}">${esc(m['Full Name'])}</button>`;
+const payTable=list=>table(['Payment ID','Member','Date','Amount','Mode','Payment For','Year','Reference','Remarks'],list.map(p=>tr(['Payment ID','Member Name','Payment Date','Amount','Mode of Payment','Payment For','Payment Year','Reference Number','Remarks'].map(k=>k==='Amount'?peso(num(p[k])):esc(p[k])))));
+const grid=list=>table(['Member',...M.map(x=>x.slice(0,3))],[...list.map(m=>`<tr><td>${link(m)}</td>${(m.months[year]||[]).map(x=>tag(x[1])).join('')}</tr>`),tr(['<b>Collected</b>',...M.map((_,i)=>peso(covered(i)))])])+`<p>Total applied to ${year}: <b>${peso(sum(M.map((_,i)=>covered(i))))}</b></p>`;
+const filters=()=>`<p class="tools"><input id="q" placeholder="Search name, press Enter" value="${esc(q)}"> <select id="deg">${['','0','1','2','3'].map(v=>`<option value="${v}" ${v===deg?'selected':''}>${v===''?'All degrees':degName(+v)}</option>`).join('')}</select> <select id="stat">${['','PAID','UNPAID','PARTIALLY PAID','ADVANCE PAYMENT','NOT APPLICABLE'].map(v=>`<option value="${v}" ${v===stat?'selected':''}>${v||'All statuses'}</option>`).join('')}</select></p>`;
+const degrees=()=>bars([0,1,2,3].map(n=>[degName(n),D.members.filter(m=>degreeOf(m)===n).length]));
+const card=(l,v)=>`<div>${l}<b>${v}</b></div>`;
+
+const views={
+'Dashboard':()=>{const ms=D.members,byYear=group(pays(),p=>p['Payment Date'].slice(0,4));
+ return '<div class="cards">'+card('Registered members',ms.length)+card('Active members',ms.filter(active).length)+card(`Paid (${year})`,ms.filter(m=>['PAID','ADVANCE PAYMENT'].includes(status(m))).length)+card(`Unpaid or partial (${year})`,ms.filter(m=>['UNPAID','PARTIALLY PAID'].includes(status(m))).length)+card('Total collections',peso(sum(pays().map(p=>num(p.Amount)))))+card('Outstanding dues',peso(sum(ms.map(m=>m.outstanding))))+card(`Received in ${D.thisYear}`,peso(byYear[D.thisYear]||0))+'</div>'+
+ `<h2>Dues collected for ${year}, by month covered</h2>`+bars(M.map((x,i)=>[x,covered(i),peso(covered(i))]))+'<h2>Money received by year</h2>'+money(byYear)+`<h2>Money received by month, ${year}</h2>`+money(group(pays().filter(p=>p['Payment Date'].startsWith(year)),p=>p['Payment Date'].slice(0,7)))+'<h2>Payment modes</h2>'+money(group(pays(),p=>p['Mode of Payment']))+'<h2>Members by highest degree</h2>'+degrees()},
+'Member Directory':()=>'<h2>Member directory</h2>'+filters()+table(['Name','Address','Contact','Highest degree','Membership','Payment'],filtered().map(m=>`<tr><td>${link(m)}</td>${['Address','Contact Number'].map(k=>`<td>${esc(m[k])}</td>`).join('')}<td>${degName(degreeOf(m))}</td><td>${esc(m['Membership Status'])}</td>${tag(status(m))}</tr>`)),
+'Degree Progression':()=>'<h2>Degree progression report</h2>'+degrees()+filters()+table(['Member','First: date, location','Second: date, location','Third: date, location'],filtered().map(m=>tr([link(m),...DEG.map(d=>esc([m[d+' Degree Date'],m[d+' Degree Location']].filter(Boolean).join(', ')||'No record'))]))),
+'Monthly Dues':()=>`<h2>Monthly dues, ${year}</h2>`+filters()+grid(filtered()),
+'Payment Records':()=>`<h2>Payment records, ${year}</h2>`+payTable(pays().filter(p=>p['Payment Year']==year)),
+'Collection Reports':()=>`<h2>Collection report, ${year}</h2>`+table(['Month covered','Amount'],M.map((x,i)=>tr([x,peso(covered(i))])))+'<h2>Outstanding dues, all years</h2>'+table(['Member','Balance'],D.members.filter(m=>m.outstanding>0).map(m=>tr([link(m),peso(m.outstanding)])))+'<h2>Paid and unpaid members</h2>'+table(['Member','Status'],D.members.map(m=>`<tr><td>${link(m)}</td>${tag(status(m))}</tr>`)),
+'System Information':()=>'<h2>System information</h2><p>This app is read-only. Make all changes in Google Sheets.</p>'+table(['Setting','Value'],Object.entries(D.cfg).map(x=>tr(x.map(esc))))+'<h2>Records to check</h2>'+table(['Issue'],D.issues.map(x=>tr([esc(x)])))
+};
+
+function profile(m){
+ const all=Object.values(m.months).flat();
+ return `<h2>${esc(m['Full Name'])}</h2>`+table(['Field','Details'],['Member ID','Address','Contact Number','Membership Status','Remarks'].map(k=>tr([k,esc(m[k])])))+
+ `<section class="degrees"><h3>Member degree progression</h3><p>Highest recorded: <b>${degName(degreeOf(m))}</b></p>`+table(['Degree','Date attained','Location'],DEG.map(d=>tr([d+' Degree',esc(m[d+' Degree Date']||'Not recorded'),esc(m[d+' Degree Location']||'Not recorded')])))+'</section><h3>Payment history</h3><div class="cards">'+
+ card('Total paid',peso(sum(m.payments.map(p=>num(p.Amount)))))+card('Months paid',all.filter(x=>/^(PAID|ADVANCE)/.test(x[1])).length)+card('Months unpaid or partial',all.filter(x=>/^(UNPAID|PARTIALLY)/.test(x[1])).length)+card('Outstanding balance',peso(m.outstanding))+card('Last payment',esc(m.payments.at(-1)?.['Payment Date']||'None'))+card('Current status',status(m))+'</div>'+payTable(m.payments)+'<p class="tools"><button onclick="print()">Print statement</button></p>';
+}
+function render(){
+ $('nav').innerHTML=PAGES.map(p=>`<button data-page="${p}" ${p===page?'aria-current="page"':''}>${p}</button>`).join('');
+ $('#view').innerHTML=views[page]()+'<p class="tools"><button onclick="print()">Print or save as PDF</button></p>';
+}
+function load(){
+ $('#refresh').disabled=true;
+ google.script.run.withSuccessHandler(d=>{D=d;year=d.years.includes(year)?year:d.thisYear;
+  $('#year').innerHTML=d.years.map(y=>`<option ${y===year?'selected':''}>${y}</option>`).join('');
+  $('#who').textContent=`${d.user.email} (${d.user.role}). Updated ${d.refreshed}`;
+  $('#refresh').disabled=false;render();
+ }).withFailureHandler(e=>{D=null;$('nav').innerHTML='';$('#view').textContent=e.message;$('#refresh').disabled=false}).getData();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;
+ if(b.dataset.page){page=b.dataset.page;render()}
+ if(b.dataset.id)$('#view').innerHTML=profile(D.members.find(m=>m['Member ID']===b.dataset.id));});
+document.addEventListener('change',e=>{if(!D)return;const{id,value}=e.target;
+ if(id==='year')year=+value;else if(id==='q')q=value.toLowerCase();else if(id==='deg')deg=value;else if(id==='stat')stat=value;render()});
+$('#refresh').onclick=load;load();
+</script></body></html>
