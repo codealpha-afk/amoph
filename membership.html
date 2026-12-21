@@ -66,6 +66,27 @@
   <link rel="stylesheet" href="/shared/brand.css">
   <link rel="stylesheet" href="/styles.css">
 
+  <!-- ── Inquiry review step ──────────────────────────────────── -->
+  <style>
+    .inquiry-panel { display:none; padding-top:1.5rem; scroll-margin-top:110px; }
+    .inquiry-panel:focus { outline:none; }
+    .inquiry-panel h3, .inquiry-panel .inquiry-intro { text-align:center; }
+    .inquiry-panel .inquiry-intro { max-width:460px; margin:0 auto 1.75rem; line-height:1.8; color:rgba(245,240,232,0.7); }
+    .inquiry-details { margin:0 0 2rem; text-align:left; border-top:1px solid rgba(176,184,193,0.2); }
+    .inquiry-details > div { display:grid; grid-template-columns:10rem 1fr; gap:1rem; padding:0.9rem 0; border-bottom:1px solid rgba(176,184,193,0.2); }
+    .inquiry-details dt { color:var(--gold); font-family:'Cinzel',serif; font-size:0.8rem; }
+    .inquiry-details dd { margin:0; color:var(--parchment); line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .inquiry-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
+    .inquiry-actions button { flex:1 1 220px; margin:0; cursor:pointer; }
+    .inquiry-actions button.btn-outline { background:transparent; }
+    .inquiry-actions button:disabled { opacity:0.55; cursor:wait; }
+    .inquiry-error { display:none; margin:0 0 1.25rem; text-align:center; color:#e58a8a; }
+    @media (max-width:560px) {
+      .inquiry-details > div { grid-template-columns:1fr; gap:0.25rem; }
+      .inquiry-actions button { flex-basis:100%; }
+    }
+  </style>
+
   <!-- ── External: Mailcheck ──────────────────────────────────── -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mailcheck/1.1.1/mailcheck.min.js"></script>
 </head>
@@ -190,7 +211,7 @@
             <!-- Email with Mailcheck suggestion -->
             <div class="form-group">
               <input type="email" id="email-field" name="email" placeholder="Email Address" required>
-              <small id="email-hint" style="display:none; color:var(--gold); font-size:0.8rem; margin-top:0.25rem; display:block;"></small>
+              <small id="email-hint" style="display:none; color:var(--gold); font-size:0.8rem; margin-top:0.25rem;"></small>
             </div>
 
             <div class="form-group">
@@ -205,13 +226,35 @@
           </div>
         </form>
 
-        <!-- Success state — shown after submission via JS -->
-        <div id="success-message" style="display:none; padding:2rem 0; text-align:center;">
+        <!-- Review step — nothing is sent until the visitor confirms -->
+        <div id="review-panel" class="inquiry-panel" tabindex="-1" aria-labelledby="review-title">
+          <h3 id="review-title">Review Your Inquiry</h3>
+          <p class="inquiry-intro">Please carefully review the information below to ensure that everything is accurate before submitting your inquiry.</p>
+          <dl class="inquiry-details">
+            <div><dt>Full Name</dt><dd data-field="name"></dd></div>
+            <div><dt>City / Province</dt><dd data-field="location"></dd></div>
+            <div><dt>Email Address</dt><dd data-field="email"></dd></div>
+            <div><dt>Background</dt><dd data-field="background"></dd></div>
+            <div><dt>Inquiry Message</dt><dd data-field="reason"></dd></div>
+          </dl>
+          <p id="send-error" class="inquiry-error" role="alert"></p>
+          <div class="inquiry-actions">
+            <button type="button" id="edit-btn" class="btn-outline">EDIT INFORMATION</button>
+            <button type="button" id="confirm-btn" class="btn-primary">CONFIRM &amp; SEND INQUIRY</button>
+          </div>
+        </div>
+
+        <!-- Success state — shown only after Formspree accepts the inquiry -->
+        <div id="success-message" class="inquiry-panel" tabindex="-1" aria-labelledby="success-title">
           <div style="width:40px; height:1px; background:var(--accent); margin:0 auto 2rem;"></div>
-          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--parchment); margin-bottom:1rem;">Your inquiry has been received.</p>
-          <p style="color:rgba(245,240,232,0.7); font-size:0.95rem; line-height:1.8; max-width:480px; margin:0 auto 1.5rem;">We are grateful for your sincerity and look forward to connecting with you. A member of our Lodge will reach out to you shortly to arrange a personal meeting.</p>
-          <p style="color:rgba(245,240,232,0.5); font-size:0.9rem; margin-bottom:2rem;">If you have any further questions in the meantime, you may write to us directly at <a href="mailto:contact@amoph.org" style="color:var(--gold);">contact@amoph.org</a></p>
-          <a href="/" class="btn-outline" style="display:inline-block;">Return to Home</a>
+          <h3 id="success-title">Your Inquiry Has Been Received</h3>
+          <p class="inquiry-intro">Thank you for taking the time to write to us. Your message has been successfully submitted. We appreciate your interest and will review your inquiry with complete discretion.</p>
+          <dl class="inquiry-details" id="sent-details">
+            <div><dt>Full Name</dt><dd id="sent-name"></dd></div>
+            <div><dt>Email Address</dt><dd id="sent-email"></dd></div>
+          </dl>
+          <p class="inquiry-intro">If you have any further questions, you may write to us directly at <a href="mailto:contact@amoph.org" style="color:var(--gold);">contact@amoph.org</a></p>
+          <div style="text-align:center;"><a href="/" class="btn-outline" style="display:inline-block;">Return to Home</a></div>
         </div>
 
       </div>
@@ -235,12 +278,56 @@
     const suggestions   = document.getElementById('location-suggestions');
     const emailField    = document.getElementById('email-field');
     const emailHint     = document.getElementById('email-hint');
+    const reviewPanel   = document.getElementById('review-panel');
+    const successPanel  = document.getElementById('success-message');
+    const editBtn       = document.getElementById('edit-btn');
+    const confirmBtn    = document.getElementById('confirm-btn');
+    const sendError     = document.getElementById('send-error');
+    const introText     = form.parentElement.querySelectorAll(':scope > h3, :scope > p');
+    let sending = false;
+
+    // Show exactly one of: form, review, success
+    function show(view, scroll = true) {
+      form.style.display         = view === 'form' ? '' : 'none';
+      reviewPanel.style.display  = view === 'review' ? 'block' : 'none';
+      successPanel.style.display = view === 'success' ? 'block' : 'none';
+      introText.forEach(el => el.style.display = view === 'form' ? '' : 'none');
+
+      const panel = view === 'review' ? reviewPanel : view === 'success' ? successPanel : null;
+      if (panel && scroll) {
+        panel.focus({ preventScroll: true });
+        panel.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    // Storage can be blocked by the browser; never let that break the form
+    function readStore(type, key) {
+      try { return window[type].getItem(key); } catch (e) { return null; }
+    }
+    function writeStore(type, key, value) {
+      try { window[type].setItem(key, value); } catch (e) { /* ignore */ }
+    }
+
+    function showSuccess(name, email, scroll) {
+      document.getElementById('sent-name').textContent = name || '';
+      document.getElementById('sent-email').textContent = email || '';
+      // Details are kept for this browser tab only; hide the list if they are gone
+      document.getElementById('sent-details').style.display = email ? '' : 'none';
+      show('success', scroll);
+    }
+
+    function showStoredSuccess(scroll) {
+      showSuccess(
+        readStore('sessionStorage', 'initiation_name'),
+        readStore('sessionStorage', 'initiation_email'),
+        scroll
+      );
+    }
 
     // ── Restore success state if already submitted ─────────────
     // localStorage prevents re-submission on page refresh.
-    if (localStorage.getItem('initiation_sent')) {
-      form.style.display = 'none';
-      document.getElementById('success-message').style.display = 'block';
+    if (readStore('localStorage', 'initiation_sent')) {
+      showStoredSuccess(false);
       return;
     }
 
@@ -263,6 +350,7 @@
             li.addEventListener('mouseleave', () => li.style.background = 'transparent');
             li.addEventListener('click', () => {
               locationField.value = place.display_name;
+              locationField.setCustomValidity('');
               suggestions.style.display = 'none';
             });
             suggestions.appendChild(li);
@@ -280,6 +368,7 @@
 
     // ── Email typo suggestion (Mailcheck) ──────────────────────
     emailField.addEventListener('blur', function () {
+      if (!window.Mailcheck) return;
       Mailcheck.run({
         email: emailField.value,
         suggested: function (suggestion) {
@@ -292,9 +381,55 @@
       });
     });
 
-    // ── Form submission (async, shows success state) ───────────
-    form.addEventListener('submit', async function (e) {
+    // ── Validation ─────────────────────────────────────────────
+    // Rejects blank (spaces only) entries and incomplete emails
+    function applyRules() {
+      form.querySelectorAll('[required]').forEach(field => {
+        const value = field.value.trim();
+        let message = '';
+        if (!value) message = 'Please fill out this field.';
+        else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+          message = 'Please enter a complete email address, such as name@example.com.';
+        }
+        field.setCustomValidity(message);
+      });
+    }
+
+    // Runs before the browser checks the form, on click or Enter
+    form.querySelector('[type="submit"]').addEventListener('click', applyRules);
+    form.addEventListener('input', e => e.target.setCustomValidity(''));
+
+    // ── Step 1: open the review screen (nothing is sent) ───────
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
+      applyRules();
+      if (!form.reportValidity()) return;
+
+      reviewPanel.querySelectorAll('[data-field]').forEach(dd => {
+        const value = form.elements.namedItem(dd.dataset.field).value.trim();
+        dd.textContent = value || 'None provided';   // textContent: input never runs as HTML
+      });
+      suggestions.style.display = 'none';
+      sendError.style.display = 'none';
+      show('review');
+    });
+
+    editBtn.addEventListener('click', function () {
+      show('form');
+      form.elements.namedItem('name').focus();
+    });
+
+    // ── Step 2: send through Formspree after confirmation ──────
+    confirmBtn.addEventListener('click', async function () {
+      if (sending) return;
+      // Already sent from another tab
+      if (readStore('localStorage', 'initiation_sent')) { showStoredSuccess(true); return; }
+
+      sending = true;
+      confirmBtn.disabled = editBtn.disabled = true;
+      confirmBtn.textContent = 'SENDING...';
+      sendError.style.display = 'none';
+
       const data = new FormData(form);
       try {
         const response = await fetch(form.action, {
@@ -302,14 +437,23 @@
           body: data,
           headers: { 'Accept': 'application/json' }
         });
-        if (response.ok) {
-          // Flag in localStorage so success state persists on refresh
-          localStorage.setItem('initiation_sent', 'true');
-          form.style.display = 'none';
-          document.getElementById('success-message').style.display = 'block';
-        }
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        const name  = data.get('name').trim();
+        const email = data.get('email').trim();
+        writeStore('sessionStorage', 'initiation_name', name);
+        writeStore('sessionStorage', 'initiation_email', email);
+        // Flag in localStorage so success state persists on refresh
+        writeStore('localStorage', 'initiation_sent', 'true');
+        showSuccess(name, email, true);
+        // `sending` stays true, so this page cannot send twice
       } catch (error) {
         console.error('[AMOPH] Form submission error:', error);
+        sendError.textContent = 'Your inquiry could not be sent. Check your connection and try again, or email contact@amoph.org.';
+        sendError.style.display = 'block';
+        sending = false;
+        confirmBtn.disabled = editBtn.disabled = false;
+        confirmBtn.textContent = 'CONFIRM & SEND INQUIRY';
       }
     });
 
