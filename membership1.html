@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Membership | AMO Philippines</title>
+  <title>Contact | AMO Philippines</title>
 
   <!-- ── SEO ─────────────────────────────────────────────────── -->
-  <meta name="description" content="Learn about the path to affiliation and how to join our community of seekers dedicated to fraternal development and tradition.">
+  <meta name="description" content="Reach out to the AMOPH. Connect with our community for matters regarding the Order, its teachings, and the path of membership in the Philippines.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Ancient Martinist Order — Philippines">
   <meta name="keywords" content="Ancient Martinist Order Philippines, AMO Philippines, Martinist initiation Manila, Martinism Philippines, esoteric brotherhood Philippines, Martinist Order, Saint-Martin tradition, initiatic fraternity Philippines, Western esotericism Philippines, amoph.org, Ordre Martiniste">
-  <link rel="canonical" href="https://amoph.org/membership">
+  <link rel="canonical" href="https://amoph.org/contact">
 
   <!-- ── Geo ──────────────────────────────────────────────────── -->
   <meta name="geo.region" content="PH">
@@ -20,21 +20,21 @@
 
   <!-- ── Open Graph ───────────────────────────────────────────── -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://amoph.org/membership">
+  <meta property="og:url" content="https://amoph.org/contact">
   <meta property="og:site_name" content="Ancient Martinist Order Philippines">
-  <meta property="og:title" content="Membership | AMOPH">
-  <meta property="og:description" content="Learn about the path to affiliation and how to join our community of seekers dedicated to fraternal development and tradition.">
-  <meta property="og:image" content="https://amoph.org/images/og-images/membership.jpg">
+  <meta property="og:title" content="Contact Us | AMOPH">
+  <meta property="og:description" content="Reach out to the AMOPH. Connect with our community for matters regarding the Order, its teachings, and the path of membership in the Philippines.">
+  <meta property="og:image" content="https://amoph.org/images/og-images/contact-us.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Membership and Affiliation | AMOPH">
+  <meta property="og:image:alt" content="Contact Ancient Martinist Order Philippines">
   <meta property="og:locale" content="en_PH">
 
   <!-- ── Twitter Card ─────────────────────────────────────────── -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Membership | AMOPH">
-  <meta name="twitter:description" content="Learn about the path to affiliation and how to join our community of seekers dedicated to fraternal development and tradition.">
-  <meta name="twitter:image" content="https://amoph.org/images/og-images/membership.jpg">
+  <meta name="twitter:title" content="Contact Us | AMOPH">
+  <meta name="twitter:description" content="Reach out to the AMOPH. Connect with our community for matters regarding the Order, its teachings, and the path of membership in the Philippines.">
+  <meta name="twitter:image" content="https://amoph.org/images/og-images/contact-us.jpg">
 
   <!-- ── Schema.org ───────────────────────────────────────────── -->
   <script type="application/ld+json">
@@ -44,11 +44,11 @@
     "name": "Ancient Martinist Order \u2014 Philippines",
     "alternateName": ["AMO Philippines", "AMOPH", "Ancient Martinist Order Philippines"],
     "url": "https://amoph.org",
-    "description": "The Ancient Martinist Order Philippines is an authentic initiatic fraternity transmitting the Martinist tradition of Louis-Claude de Saint-Martin and Mart\u00ednez de Pasqually. Rooted in the Russian Martinist transmission via the Perth Lodge A.G.L.A., we offer free initiation through physical, human-to-human transmission.",
+    "description": "The Ancient Martinist Order Philippines is an authentic initiatic fraternity transmitting the Martinist tradition of Louis-Claude de Saint-Martin and Mart\u00ednez de Pasqually.",
     "foundingDate": "2000",
     "areaServed": { "@type": "Country", "name": "Philippines" },
     "address": { "@type": "PostalAddress", "addressLocality": "Manila", "addressCountry": "PH" },
-    "contactPoint": { "@type": "ContactPoint", "contactType": "membership inquiry", "url": "https://amoph.org/contact.html" },
+    "contactPoint": { "@type": "ContactPoint", "contactType": "membership inquiry", "url": "https://amoph.org/contact" },
     "knowsAbout": ["Martinism","Western Esotericism","Initiatic Tradition","Louis-Claude de Saint-Martin","Mart\u00ednez de Pasqually","Ordre Martiniste","Divine Reintegration","Esoteric Philosophy"]
   }
   </script>
@@ -66,6 +66,53 @@
   <link rel="stylesheet" href="/shared/brand.css">
   <link rel="stylesheet" href="/styles.css">
 
+  <!-- ── External: Mailcheck ──────────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mailcheck/1.1.1/mailcheck.min.js"></script>
+
+  <!-- ── Page-scoped styles ───────────────────────────────────── -->
+  <!-- FAQ accordion styles — contact page only, kept here intentionally -->
+  <style>
+    .faq-list { max-width: 720px; margin: 0 auto; }
+
+    .faq-item {
+      border-top: 1px solid rgba(176,184,193,0.08);
+    }
+    .faq-item:last-child {
+      border-bottom: 1px solid rgba(176,184,193,0.08);
+    }
+
+    .faq-question {
+      list-style: none;
+      padding: 1.2rem 0;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      color: var(--gold-light, #D8DDE3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.2rem;
+      opacity: 0.45;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    details[open] .faq-question::after { content: '\2212'; }
+
+    .faq-answer { padding: 0 0 1.2rem; }
+    .faq-answer p {
+      color: rgba(245,240,232,0.62);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin: 0;
+    }
+  </style>
+
   <!-- ── Inquiry review step ──────────────────────────────────── -->
   <style>
     .inquiry-panel { display:none; padding-top:1.5rem; scroll-margin-top:110px; }
@@ -73,11 +120,11 @@
     .inquiry-panel h3, .inquiry-panel .inquiry-intro { text-align:center; }
     .inquiry-panel .inquiry-intro { max-width:460px; margin:0 auto 1.75rem; line-height:1.8; color:rgba(245,240,232,0.7); }
     .inquiry-details { margin:0 0 2rem; text-align:left; border-top:1px solid rgba(176,184,193,0.2); }
-    .inquiry-details > div { display:grid; grid-template-columns:10rem 1fr; gap:1rem; padding:0.9rem 0; border-bottom:1px solid rgba(176,184,193,0.2); }
+    .inquiry-details > div { display:grid; grid-template-columns:9rem 1fr; gap:1rem; padding:0.9rem 0; border-bottom:1px solid rgba(176,184,193,0.2); }
     .inquiry-details dt { color:var(--gold); font-family:'Cinzel',serif; font-size:0.8rem; }
-    .inquiry-details dd { margin:0; color:var(--parchment); line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .inquiry-details dd { margin:0; min-width:0; color:var(--parchment); line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
     .inquiry-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
-    .inquiry-actions button { flex:1 1 220px; margin:0; cursor:pointer; }
+    .inquiry-actions button { flex:1 1 200px; margin:0; cursor:pointer; }
     .inquiry-actions button.btn-outline { background:transparent; }
     .inquiry-actions button:disabled { opacity:0.55; cursor:wait; }
     .inquiry-error { display:none; margin:0 0 1.25rem; text-align:center; color:#e58a8a; }
@@ -86,9 +133,6 @@
       .inquiry-actions button { flex-basis:100%; }
     }
   </style>
-
-  <!-- ── External: Mailcheck ──────────────────────────────────── -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mailcheck/1.1.1/mailcheck.min.js"></script>
 </head>
 
 <body>
@@ -102,166 +146,212 @@
   ════════════════════════════════════════════════════════════ -->
   <div class="page-hero">
     <div class="page-hero-inner">
-      <span class="page-eyebrow">The Path Awaits</span>
-      <h1>Membership &amp; <em>Initiation</em></h1>
+      <span class="page-eyebrow">Reach Out</span>
+      <h1>Contact <em>the Order</em></h1>
     </div>
   </div>
 
 
   <!-- ═══════════════════════════════════════════════════════════
-       MAIN CONTENT
+       MAIN CONTENT — two-column: contact info + form
   ════════════════════════════════════════════════════════════ -->
   <main>
     <div class="content-area">
+      <div class="two-col">
 
 
-      <!-- ── The Call ────────────────────────────────────────── -->
-      <div class="section-block">
-        <div class="gold-rule"></div>
-        <h2 class="section-title">The Call to <em>the Path</em></h2>
+        <!-- ── Left: Intro + contact details + Facebook ───────── -->
+        <div>
+          <div class="gold-rule"></div>
 
-        <p>The Ancient Martinist Order does not seek members. It does not advertise its degrees or solicit applications. Instead, it waits — as it has always waited — for the sincere seeker who feels, quietly and persistently, a call toward something deeper.</p>
-        <p>If you are reading these words, it may be that you are that seeker.</p>
-      </div>
+          <p>The Order finds its members through sincere inquiry, personal conversation, and the quiet workings of providence. We do not hold open days, mass events, or public recruitment drives.</p>
 
+          <p>If you have questions about the Order, its teachings, or whether this path might be right for you, we welcome your message. There is no obligation, and no rush. The path opens in its own time.</p>
 
-      <!-- ── Requirements ────────────────────────────────────── -->
-      <div class="section-block">
-        <span class="section-label">Requirements</span>
-        <h2 class="section-title">Who May <em>Join?</em></h2>
-        <div class="gold-rule"></div>
+          <!-- Contact details -->
+          <div style="margin-top:2.5rem;">
 
-        <div class="principles-grid">
-
-          <div class="principle-card">
-            <h4>Age</h4>
-            <p>21 years of age or older. The Martinist path requires a maturity of spirit that develops with time and lived experience.</p>
-          </div>
-
-          <div class="principle-card">
-            <h4>Character</h4>
-            <p>Of good moral character. The inner work demands honesty, integrity, and a genuine commitment to self-improvement.</p>
-          </div>
-
-          <div class="principle-card">
-            <h4>Belief</h4>
-            <p>Affirms a belief in a Supreme Being — regardless of the name, tradition, or form through which that Being is understood.</p>
-          </div>
-
-          <div class="principle-card">
-            <h4>Sincerity</h4>
-            <p>Comes with sincere intention and genuine desire for inner transformation. What matters above all is the quality of the heart.</p>
-          </div>
-
-        </div>
-
-        <p>The AMO welcomes men and women equally, of all nationalities and religious backgrounds. Martinism is not a religion and imposes no creed, no racial requirement, and no prior esoteric training.</p>
-      </div>
-
-
-      <!-- ── Nature of Initiation ─────────────────────────────── -->
-      <div class="section-block">
-        <span class="section-label">The Nature of Initiation</span>
-        <h2 class="section-title">What Initiation <em>Is — and Is Not</em></h2>
-        <div class="gold-rule"></div>
-
-        <p>The AMO does not offer online initiation. It does not offer "astral initiation" or any form of self-initiation by mail, video, or digital transmission.</p>
-
-        <p>Martinist initiation is a living act — a personal, physical transmission conferred by a qualified initiator who is themselves part of the unbroken chain of Martinist succession. This is not a formality or a metaphor. It is the essential nature of initiatic transmission as it has been practiced since the time of Saint-Martin.</p>
-
-        <div class="callout">
-          <p>Initiation in the AMO is always conferred free of charge. It cannot be bought, and it is not for sale. Any organization that charges money for Martinist initiation is, by that fact alone, outside the authentic tradition.</p>
-        </div>
-      </div>
-
-
-      <!-- ── Life in the Order ────────────────────────────────── -->
-      <div class="section-block">
-        <span class="section-label">What to Expect</span>
-        <h2 class="section-title">Life in <em>the Order</em></h2>
-        <div class="gold-rule"></div>
-
-        <p>The Martinist path is not a spectacle. It does not promise quick enlightenment, supernatural powers, or social prestige. What it offers is more valuable and more difficult: the opportunity for genuine inner transformation through sustained practice, sincere fraternity, and a living connection to one of the great streams of Western spiritual wisdom.</p>
-
-        <p>Members of the AMO Philippines meet regularly for study, ritual, and fellowship. The work is inner, the community is real, and the tradition is ancient.</p>
-
-        <p>The Order bestows upon each Initiate a precious inner tool: the means to awaken his or her Christic Consciousness, with the expectation that these teachings are applied to daily life — not left as abstract knowledge, but lived.</p>
-      </div>
-
-
-      <!-- ── Inquiry Form ─────────────────────────────────────── -->
-      <div class="mailto-box" style="max-width:600px; margin:0 auto;">
-        <h3>Begin Your Journey</h3>
-        <p>If you feel called to this path, we invite you to reach out. A sincere inquiry is all that is needed.</p>
-
-        <!-- Form — Formspree handles submission -->
-        <form action="https://formspree.io/f/mlgpyejk" method="POST" id="initiation-form">
-          <div class="form-container">
-
-            <div class="form-group">
-              <input type="text" name="name" placeholder="Full Name" required>
+            <div style="display:flex; gap:1.5rem; padding:1rem 0; border-top:1px solid rgba(176,184,193,0.08);">
+              <span class="minor-heading" style="min-width:80px; margin:0; padding-top:2px;">Email</span>
+              <a href="mailto:contact@amoph.org" style="color:var(--gold-light); text-decoration:none;">contact@amoph.org</a>
             </div>
 
-            <!-- Location with Nominatim autocomplete -->
-            <div class="form-group" style="position:relative;">
-              <input type="text" id="location-field" name="location" placeholder="City / Province" required autocomplete="off">
-              <ul id="location-suggestions" style="display:none; position:absolute; top:100%; left:0; right:0; background:#1a1a1a; border:1px solid rgba(176,184,193,0.2); list-style:none; margin:0; padding:0; z-index:100; max-height:200px; overflow-y:auto;"></ul>
+            <div style="display:flex; gap:1.5rem; padding:1rem 0; border-top:1px solid rgba(176,184,193,0.08);">
+              <span class="minor-heading" style="min-width:80px; margin:0; padding-top:2px;">Facebook</span>
+              <a href="https://facebook.com/ancientmartinistorder" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light); text-decoration:none;">facebook.com/ancientmartinistorder</a>
             </div>
 
-            <!-- Email with Mailcheck suggestion -->
-            <div class="form-group">
-              <input type="email" id="email-field" name="email" placeholder="Email Address" required>
-              <small id="email-hint" style="display:none; color:var(--gold); font-size:0.8rem; margin-top:0.25rem;"></small>
+            <div style="display:flex; gap:1.5rem; padding:1rem 0; border-top:1px solid rgba(176,184,193,0.08); border-bottom:1px solid rgba(176,184,193,0.08);">
+              <span class="minor-heading" style="min-width:80px; margin:0; padding-top:2px;">Philippines</span>
+              <span style="color:rgba(245,240,232,0.6); font-size:0.95rem;">The Lodge serves seekers throughout the Philippine archipelago.</span>
             </div>
 
-            <div class="form-group">
-              <textarea name="background" placeholder="Prior esoteric or philosophical background (if any)" rows="3"></textarea>
-            </div>
-
-            <div class="form-group">
-              <textarea name="reason" placeholder="Why are you seeking initiation into the Martinist Order?" rows="4" required></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary">Submit Inquiry</button>
           </div>
-        </form>
 
-        <!-- Review step — nothing is sent until the visitor confirms -->
-        <div id="review-panel" class="inquiry-panel" tabindex="-1" aria-labelledby="review-title">
-          <h3 id="review-title">Review Your Inquiry</h3>
-          <p class="inquiry-intro">Please carefully review the information below to ensure that everything is accurate before submitting your inquiry.</p>
-          <dl class="inquiry-details">
-            <div><dt>Full Name</dt><dd data-field="name"></dd></div>
-            <div><dt>City / Province</dt><dd data-field="location"></dd></div>
-            <div><dt>Email Address</dt><dd data-field="email"></dd></div>
-            <div><dt>Background</dt><dd data-field="background"></dd></div>
-            <div><dt>Inquiry Message</dt><dd data-field="reason"></dd></div>
-          </dl>
-          <p id="send-error" class="inquiry-error" role="alert"></p>
-          <div class="inquiry-actions">
-            <button type="button" id="edit-btn" class="btn-outline">EDIT INFORMATION</button>
-            <button type="button" id="confirm-btn" class="btn-primary">CONFIRM &amp; SEND INQUIRY</button>
+          <!-- Facebook widget -->
+          <div style="margin-top:2rem; max-width:340px; margin-left:auto; margin-right:auto; width:100%;">
+            <div style="background:rgba(158,42,42,0.04); border:1px solid rgba(176,184,193,0.15); overflow:hidden;">
+
+              <div style="background:var(--accent); padding:12px 16px; display:flex; align-items:center; gap:10px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--parchment)" style="flex-shrink:0;" aria-hidden="true">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.887v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+                <span style="color:var(--parchment); font-family:'Cinzel',serif; font-size:0.78rem; letter-spacing:0.05em;">Ancient Martinist Order</span>
+              </div>
+
+              <div style="padding:14px 16px;">
+                <p style="color:var(--text-light); font-size:0.88rem; line-height:1.6; margin:0 0 12px;">Follow us on Facebook for updates, reflections, and news from the Order.</p>
+                <a href="https://www.facebook.com/ancientmartinistorder/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="display:block; text-align:center; padding:9px 16px; background:var(--accent); color:var(--parchment); text-decoration:none; font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:0.1em; transition:background 0.3s;">
+                  Visit our Facebook Page
+                </a>
+              </div>
+
+            </div>
           </div>
         </div>
 
-        <!-- Success state — shown only after Formspree accepts the inquiry -->
-        <div id="success-message" class="inquiry-panel" tabindex="-1" aria-labelledby="success-title">
-          <div style="width:40px; height:1px; background:var(--accent); margin:0 auto 2rem;"></div>
-          <h3 id="success-title">Your Inquiry Has Been Received</h3>
-          <p class="inquiry-intro">Thank you for taking the time to write to us. Your message has been successfully submitted. We appreciate your interest and will review your inquiry with complete discretion.</p>
-          <dl class="inquiry-details" id="sent-details">
-            <div><dt>Full Name</dt><dd id="sent-name"></dd></div>
-            <div><dt>Email Address</dt><dd id="sent-email"></dd></div>
-          </dl>
-          <p class="inquiry-intro">If you have any further questions, you may write to us directly at <a href="mailto:contact@amoph.org" style="color:var(--gold);">contact@amoph.org</a></p>
-          <div style="text-align:center;"><a href="/" class="btn-outline" style="display:inline-block;">Return to Home</a></div>
+
+        <!-- ── Right: Callout + Contact form ──────────────────── -->
+        <div>
+          <div class="callout">
+            <p>The Order never charges for inquiry, for membership, or for initiation. All are free, as they have always been.</p>
+          </div>
+
+          <div class="mailto-box" id="contact-section" style="margin-top:2rem;">
+            <h3>Write to Us</h3>
+            <p>We welcome your sincere inquiry. Every message is read personally and answered with complete discretion.</p>
+
+            <!-- Form — Formspree handles submission -->
+            <form action="https://formspree.io/f/mgonbbdz" method="POST" id="contact-form">
+              <div class="form-container">
+
+                <div class="form-group">
+                  <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+
+                <!-- Location with Nominatim autocomplete -->
+                <div class="form-group" style="position:relative;">
+                  <input type="text" id="location-field" name="location" placeholder="City / Province" required autocomplete="off">
+                  <ul id="location-suggestions" style="display:none; position:absolute; top:100%; left:0; right:0; background:#1a1a1a; border:1px solid rgba(176,184,193,0.2); list-style:none; margin:0; padding:0; z-index:100; max-height:200px; overflow-y:auto;"></ul>
+                </div>
+
+                <!-- Email with Mailcheck suggestion -->
+                <div class="form-group">
+                  <input type="email" id="email-field" name="email" placeholder="Email Address" required>
+                  <small id="email-hint" style="display:none; color:var(--gold); font-size:0.8rem; margin-top:0.25rem;"></small>
+                </div>
+
+                <div class="form-group">
+                  <textarea name="message" placeholder="Tell us about your background and what brings you here..." rows="5" required></textarea>
+                </div>
+
+                <!-- Honeypot anti-spam field — must stay hidden -->
+                <input type="text" name="_gotcha" style="display:none;">
+                <input type="hidden" name="_subject" value="New inquiry — amoph.org">
+
+                <button type="submit" class="btn-primary">Send Message</button>
+              </div>
+            </form>
+
+            <!-- Review step — nothing is sent until the visitor confirms -->
+            <div id="review-panel" class="inquiry-panel" tabindex="-1" aria-labelledby="review-title">
+              <h3 id="review-title">Review Your Inquiry</h3>
+              <p class="inquiry-intro">Please carefully review the information below to ensure that everything is accurate before submitting your inquiry.</p>
+              <dl class="inquiry-details">
+                <div><dt>Full Name</dt><dd data-field="name"></dd></div>
+                <div><dt>City / Province</dt><dd data-field="location"></dd></div>
+                <div><dt>Email Address</dt><dd data-field="email"></dd></div>
+                <div><dt>Inquiry Message</dt><dd data-field="message"></dd></div>
+              </dl>
+              <p id="send-error" class="inquiry-error" role="alert"></p>
+              <div class="inquiry-actions">
+                <button type="button" id="edit-btn" class="btn-outline">EDIT INFORMATION</button>
+                <button type="button" id="confirm-btn" class="btn-primary">CONFIRM &amp; SEND INQUIRY</button>
+              </div>
+            </div>
+
+            <!-- Success state — shown only after Formspree accepts the inquiry -->
+            <div id="contact-success" class="inquiry-panel" tabindex="-1" aria-labelledby="success-title">
+              <div style="width:40px; height:1px; background:var(--accent); margin:0 auto 2rem;"></div>
+              <h3 id="success-title">Your Inquiry Has Been Received</h3>
+              <p class="inquiry-intro">Thank you for taking the time to write to us. Your message has been successfully submitted. We appreciate your interest and will review your inquiry with complete discretion.</p>
+              <dl class="inquiry-details">
+                <div><dt>Full Name</dt><dd id="sent-name"></dd></div>
+                <div><dt>Email Address</dt><dd id="sent-email"></dd></div>
+              </dl>
+              <p class="inquiry-intro" style="font-style:italic;">The path opens in its own time.</p>
+              <div style="text-align:center;"><a href="/" class="btn-outline" style="display:inline-block;">Return to Home</a></div>
+            </div>
+
+          </div>
         </div>
 
+
       </div>
-
-
     </div>
   </main>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FAQ
+  ════════════════════════════════════════════════════════════ -->
+  <section aria-label="Frequently asked questions">
+    <div class="content-area" style="border-top:1px solid rgba(176,184,193,0.08); padding-top:3rem; margin-top:1rem;">
+
+      <div class="gold-rule"></div>
+      <h2 style="margin-bottom:0.75rem;">Frequently Asked <em>Questions</em></h2>
+      <p style="color:rgba(245,240,232,0.45); font-size:0.95rem; margin-bottom:2.5rem; max-width:560px;">Before reaching out, you may find your answer here. If not, we welcome your message.</p>
+
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-question">What is Martinism?</summary>
+          <div class="faq-answer">
+            <p>Martinism is a form of Western esoteric and mystical philosophy rooted in the teachings of Louis-Claude de Saint-Martin (1743–1803) and Martínez de Pasqually. It is a path of inner transformation, concerned with the reintegration of the human being with the Divine — a return to the original state from which humanity has fallen. It is not a religion, but an initiatic tradition that complements sincere spiritual seeking of any background.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Do I need prior esoteric knowledge?</summary>
+          <div class="faq-answer">
+            <p>No. No prior knowledge of esotericism, mysticism, or any tradition is required to inquire or to begin. What matters is sincerity, an open mind, and a genuine desire to seek. The Order does not test or evaluate intellectual credentials — it looks at the heart of the seeker.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Is initiation really free?</summary>
+          <div class="faq-answer">
+            <p>Yes, entirely. The Ancient Martinist Order Philippines does not charge for inquiry, for study materials, for initiation, or for membership at any level. This has always been the case, and it will always remain so. Any Order that charges for initiation is not transmitting the authentic Martinist tradition.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Where do meetings take place?</summary>
+          <div class="faq-answer">
+            <p>The Lodge serves seekers throughout the Philippine archipelago. Meetings and initiations are conducted in person through private arrangement. Specific details regarding location are shared directly with those who have made sincere contact with the Order. We do not hold public events or advertise meeting places openly.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">How long does the process take?</summary>
+          <div class="faq-answer">
+            <p>There is no fixed timeline. The path unfolds according to the readiness of the seeker and the rhythms of the Order's work. Initial correspondence may lead to a personal conversation, and from there the way forward becomes clearer. We encourage patience — this is not a path of urgency, but of depth.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Is this a secret society?</summary>
+          <div class="faq-answer">
+            <p>The Order is not secret — its existence, teachings, and history are openly available to those who seek them. It is, however, an initiatic fraternity, meaning certain aspects of its inner work and ceremonial life are reserved for those who have formally entered the Order. Discretion is valued, but secrecy for its own sake is not the spirit of Martinism.</p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
 
 
   <!-- ── Footer (injected by shared/script.js) ────────────────── -->
@@ -273,62 +363,31 @@
   <script>
   document.addEventListener('DOMContentLoaded', function () {
 
-    const form          = document.getElementById('initiation-form');
-    const locationField = document.getElementById('location-field');
-    const suggestions   = document.getElementById('location-suggestions');
-    const emailField    = document.getElementById('email-field');
-    const emailHint     = document.getElementById('email-hint');
-    const reviewPanel   = document.getElementById('review-panel');
-    const successPanel  = document.getElementById('success-message');
-    const editBtn       = document.getElementById('edit-btn');
-    const confirmBtn    = document.getElementById('confirm-btn');
-    const sendError     = document.getElementById('send-error');
-    const introText     = form.parentElement.querySelectorAll(':scope > h3, :scope > p');
+    const form            = document.getElementById('contact-form');
+    const locationField   = document.getElementById('location-field');
+    const suggestions     = document.getElementById('location-suggestions');
+    const emailField      = document.getElementById('email-field');
+    const emailHint       = document.getElementById('email-hint');
+    const reviewPanel     = document.getElementById('review-panel');
+    const successPanel    = document.getElementById('contact-success');
+    const editBtn         = document.getElementById('edit-btn');
+    const confirmBtn      = document.getElementById('confirm-btn');
+    const sendError       = document.getElementById('send-error');
+    const introText       = form.parentElement.querySelectorAll(':scope > h3, :scope > p');
     let sending = false;
 
     // Show exactly one of: form, review, success
-    function show(view, scroll = true) {
+    function show(view) {
       form.style.display         = view === 'form' ? '' : 'none';
       reviewPanel.style.display  = view === 'review' ? 'block' : 'none';
       successPanel.style.display = view === 'success' ? 'block' : 'none';
       introText.forEach(el => el.style.display = view === 'form' ? '' : 'none');
 
       const panel = view === 'review' ? reviewPanel : view === 'success' ? successPanel : null;
-      if (panel && scroll) {
+      if (panel) {
         panel.focus({ preventScroll: true });
         panel.scrollIntoView({ block: 'start' });
       }
-    }
-
-    // Storage can be blocked by the browser; never let that break the form
-    function readStore(type, key) {
-      try { return window[type].getItem(key); } catch (e) { return null; }
-    }
-    function writeStore(type, key, value) {
-      try { window[type].setItem(key, value); } catch (e) { /* ignore */ }
-    }
-
-    function showSuccess(name, email, scroll) {
-      document.getElementById('sent-name').textContent = name || '';
-      document.getElementById('sent-email').textContent = email || '';
-      // Details are kept for this browser tab only; hide the list if they are gone
-      document.getElementById('sent-details').style.display = email ? '' : 'none';
-      show('success', scroll);
-    }
-
-    function showStoredSuccess(scroll) {
-      showSuccess(
-        readStore('sessionStorage', 'initiation_name'),
-        readStore('sessionStorage', 'initiation_email'),
-        scroll
-      );
-    }
-
-    // ── Restore success state if already submitted ─────────────
-    // localStorage prevents re-submission on page refresh.
-    if (readStore('localStorage', 'initiation_sent')) {
-      showStoredSuccess(false);
-      return;
     }
 
     // ── Location autocomplete (Nominatim) ──────────────────────
@@ -406,8 +465,8 @@
       if (!form.reportValidity()) return;
 
       reviewPanel.querySelectorAll('[data-field]').forEach(dd => {
-        const value = form.elements.namedItem(dd.dataset.field).value.trim();
-        dd.textContent = value || 'None provided';   // textContent: input never runs as HTML
+        // textContent: input never runs as HTML
+        dd.textContent = form.elements.namedItem(dd.dataset.field).value.trim();
       });
       suggestions.style.display = 'none';
       sendError.style.display = 'none';
@@ -422,9 +481,6 @@
     // ── Step 2: send through Formspree after confirmation ──────
     confirmBtn.addEventListener('click', async function () {
       if (sending) return;
-      // Already sent from another tab
-      if (readStore('localStorage', 'initiation_sent')) { showStoredSuccess(true); return; }
-
       sending = true;
       confirmBtn.disabled = editBtn.disabled = true;
       confirmBtn.textContent = 'SENDING...';
@@ -439,13 +495,9 @@
         });
         if (!response.ok) throw new Error('HTTP ' + response.status);
 
-        const name  = data.get('name').trim();
-        const email = data.get('email').trim();
-        writeStore('sessionStorage', 'initiation_name', name);
-        writeStore('sessionStorage', 'initiation_email', email);
-        // Flag in localStorage so success state persists on refresh
-        writeStore('localStorage', 'initiation_sent', 'true');
-        showSuccess(name, email, true);
+        document.getElementById('sent-name').textContent = data.get('name').trim();
+        document.getElementById('sent-email').textContent = data.get('email').trim();
+        show('success');
         // `sending` stays true, so this page cannot send twice
       } catch (error) {
         console.error('[AMOPH] Form submission error:', error);
